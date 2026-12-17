@@ -56,7 +56,7 @@ workshop_1_Kimani/
 Make sure you have Python 3.9+ installed, then install the required packages:
 
 ```bash
-pip install pandas matplotlib requests
+pip install pandas matplotlib requests eurostat
 ```
 
 *(If you are using Conda, activate your environment first, e.g., `conda activate myenv`.)*
@@ -111,6 +111,62 @@ SELECTED_COUNTRIES = ["AT", "DE", "FR", "IT", "ES"]
 Scripts for downloading and plotting monthly HICP inflation (`hicp_inflation_all_countries.csv` and `hicp_inflation_wide.csv`) are located inside `HICP/`:
 * `HICP/HICP.py`
 * `HICP/plotting.py`
+
+### 5. Combined Macroeconomic Analysis
+
+After preparing the GDP, inflation and government finance datasets, run:
+
+```bash
+python total_analysis/combined_analysis.py
+```
+
+The script integrates GDP growth, HICP inflation, government balance and government debt across all 27 EU countries from 2000 to 2025.
+
+The datasets are merged using country and year as common identifiers.
+
+#### Generated Outputs
+
+- `data/processed/economic_indicators_merged.csv`
+- `figures/economic_indicators_correlation.png`
+
+#### Data Quality
+
+| Property | Result |
+|---|---:|
+| Countries | 27 |
+| Years covered | 26 |
+| Expected observations | 702 |
+| Available observations | 701 |
+| Duplicate observations | 0 |
+| Missing economic indicator values | 0 |
+
+One GDP observation for Malta in 2000 is unavailable.
+
+#### Correlation Analysis
+
+| Indicator | GDP Growth | Inflation | Government Balance | Government Debt |
+|---|---:|---:|---:|---:|
+| GDP Growth | 1.000 | 0.122 | 0.368 | -0.248 |
+| Inflation | 0.122 | 1.000 | -0.011 | -0.213 |
+| Government Balance | 0.368 | -0.011 | 1.000 | -0.352 |
+| Government Debt | -0.248 | -0.213 | -0.352 | 1.000 |
+
+![Economic Indicators Correlation](figures/economic_indicators_correlation.png)
+
+#### Main Findings
+
+- GDP growth has a moderate positive correlation with government balance.
+- GDP growth has a weak negative correlation with government debt.
+- GDP growth and inflation have a weak positive correlation.
+- Government balance has the strongest absolute correlation with GDP growth among the examined indicators.
+
+#### Limitations
+
+Correlation does not imply causation. The analysis does not explicitly control for country-specific characteristics, time effects or lagged relationships.
+
+---
+
+
 
 ## 🤝 Contributing
 
