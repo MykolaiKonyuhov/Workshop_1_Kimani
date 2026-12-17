@@ -166,7 +166,16 @@ Correlation does not imply causation. The analysis does not explicitly control f
 
 ---
 
+### Government Balance Cross-Dataset Validation
 
+The separate Eurostat dataset `tec00127` was used to validate government balance observations obtained from `gov_10dd_edpt1`.
+
+- Comparison period: 2014–2025
+- Matching country-year observations: 324
+- Maximum absolute difference: 0.0
+- Number of inconsistent observations: 0
+
+The validation confirms complete agreement across the overlapping observations. The combined analysis retains `gov_10dd_edpt1` because it provides broader historical coverage.
 
 ## 🤝 Contributing
 
