@@ -3,9 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-# Choose countries for all graphs, or set to None to include all countries
-SELECTED_COUNTRIES = ["Austria", "Germany", "France", "Italy", "Spain"]
-# SELECTED_COUNTRIES = None
+SELECTED_COUNTRIES = ["AT", "DE", "FR", "IT", "ES"]
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -47,15 +45,28 @@ hicp = hicp.rename(columns={
     "TIME_PERIOD": "year",
     "OBS_VALUE": "inflation",
 })
+hicp["country"] = hicp["country"].astype(str).str.strip()
+hicp["year"] = hicp["year"].astype(int)
 hicp = hicp.sort_values(["country", "year"]).reset_index(drop=True)
 hicp.to_csv(PROC_DIR / "hicp_processed.csv", index=False)
 
 gdp = pd.read_csv(PROC_DIR / "gdp_processed.csv")
+gdp["country"] = gdp["country"].astype(str).str.strip()
+gdp["year"] = gdp["year"].astype(int)
 
 merged = pd.merge(gdp, hicp, on=["country", "year"], how="inner")
 merged.to_csv(PROC_DIR / "gdp_inflation_merged.csv", index=False)
 
-# Apply country filter for all graphs and stats
+print("GDP shape:", gdp.shape, "| sample countries:", gdp["country"].unique()[:5])
+print("HICP shape:", hicp.shape, "| sample countries:", hicp["country"].unique()[:5])
+print("Merged shape:", merged.shape)
+
+if merged.empty:
+    raise ValueError(
+        "Merged DataFrame is empty. Check that 'country' names and 'year' values match "
+        "between gdp_processed.csv and hicp_processed.csv."
+    )
+
 if SELECTED_COUNTRIES is not None:
     plot_df = merged[merged["country"].isin(SELECTED_COUNTRIES)].copy()
     label_suffix = f"({len(SELECTED_COUNTRIES)} selected countries)"
