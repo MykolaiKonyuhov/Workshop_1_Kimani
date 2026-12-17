@@ -112,3 +112,10 @@ To add a new macroeconomic indicator (e.g., government deficit/surplus or unempl
 2. Save raw data to `data/raw/` and processed data to `data/processed/` with standardized `country` (2-letter code) and `year` (integer) columns.
 3. Merge on `["country", "year"]` to integrate directly with `gdp_inflation_merged.csv`.
 4. Open a Pull Request to merge into `main`.
+
+## Contributors
+
+* **František Šulek** — GDP growth analysis
+* **Mykola Chynennyi** — Government debt analysis
+* **Sakar Thapa** — Government surplus / deficit analysis
+* **Mykolai Koniukhov** — HICP inflation analysis & combined GDP vs. inflation pipeline
