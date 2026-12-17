@@ -7,7 +7,7 @@ df = pd.read_csv("hicp_inflation_wide.csv", index_col="date", parse_dates=True)
 
 print(df.index.min(), "to", df.index.max(), "| rows:", len(df))
 
-countries = ["AT", "DE", "FR", "IT", "ES", "EA", "EU27_2020"]
+countries = ["AT", "DE", "FR", "IT"]
 plot_df = df[countries]
 
 fig, ax = plt.subplots(figsize=(14, 7))
